@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events | Decor & Lighting</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            --gold: #c5a059;
+            --dark-blue: #1a2a3a;
+            --dark-overlay: rgba(26, 42, 58, 0.8);
+            --light-cream: #fdfbf7;
+            --transition: all 0.4s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-cream);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- 2. NAVBAR --- */
+        .navbar {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-blue);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; color: var(--gold); font-weight: bold; }
+        .nav-link { color: white; text-decoration: none; border-bottom: 1px solid transparent; transition: 0.3s; }
+        .nav-link:hover { color: var(--gold); border-bottom: 1px solid var(--gold); }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('E:\main image of decore.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 { font-size: 4rem; animation: fadeInUp 1s ease; }
+        .hero p { font-size: 1.2rem; color: var(--gold); letter-spacing: 2px; margin-top: 10px; animation: fadeInUp 1.2s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- 4. HALL & HOME DECOR (Cards) --- */
+        .section-padding { padding: 5rem 10%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--dark-blue); }
+
+        .decor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .decor-card {
+            position: relative;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .decor-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .decor-card:hover img { transform: scale(1.1); }
+
+        .decor-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+        }
+        .decor-overlay h3 { color: var(--gold); margin-bottom: 5px; }
+
+        /* --- 5. INTERACTIVE LIGHTING SIMULATOR (Unique Feature) --- */
+        .lighting-section {
+            background: var(--dark-blue);
+            color: white;
+            padding: 5rem 10%;
+            text-align: center;
+        }
+
+        .simulator-container {
+            position: relative;
+            max-width: 900px;
+            height: 500px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.2);
+        }
+
+        /* The Base Image */
+        .venue-bg {
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80') center/cover;
+            transition: 0.3s;
+        }
+
+        /* The Color Overlay */
+        .light-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0); /* Default transparent */
+            mix-blend-mode: color; /* This blends the color with the image */
+            transition: background-color 0.5s ease;
+            pointer-events: none;
+        }
+
+        /* Controls */
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .light-btn {
+            padding: 10px 25px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            cursor: pointer;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .light-btn:hover, .light-btn.active {
+            background: var(--gold);
+            color: var(--dark-blue);
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        /* --- 6. ROOM DECOR (Tabs) --- */
+        .room-section { padding: 5rem 10%; background: white; }
+        
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .tab-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #888;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+        
+        .tab-btn.active { color: var(--dark-blue); font-weight: bold; }
+        .tab-btn.active::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 3px; background: var(--gold);
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.5s; }
+        .tab-content.active { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; }
+
+        .room-text { flex: 1; min-width: 300px; }
+        .room-text h3 { font-size: 2rem; margin-bottom: 15px; }
+        .room-text ul { list-style: none; padding-left: 0; }
+        .room-text li { margin-bottom: 10px; display: flex; align-items: center; }
+        .room-text li i { color: var(--gold); margin-right: 10px; }
+        
+        .room-img { flex: 1; min-width: 300px; }
+        .room-img img { width: 100%; border-radius: 10px; box-shadow: 20px 20px 0 var(--gold); }
+
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+        /* --- 7. PHOTOSHOOT SPECIFIC (Masonry ish) --- */
+        .photo-section { background: var(--light-cream); padding: 5rem 10%; }
+        
+        .gallery {
+            display: flex;
+            gap: 15px;
+            height: 400px;
+        }
+
+        .gallery-item {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            border-radius: 50px;
+            transition: flex 0.5s ease;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .gallery-item:hover { flex: 3; border-radius: 20px; }
+        
+        .gallery-text {
+            position: absolute; bottom: 20px; left: 20px;
+            color: white; opacity: 0; transition: 0.3s;
+            background: rgba(0,0,0,0.5); padding: 5px 15px; border-radius: 20px;
+        }
+        .gallery-item:hover .gallery-text { opacity: 1; }
+
+        /* --- 8. FIREWORKS & DANCE FLOOR --- */
+        .party-section {
+            background: black;
+            color: white;
+            padding: 5rem 10%;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .party-content h2 { 
+            font-size: 3rem; 
+            background: -webkit-linear-gradient(#fff, #999);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-btn {
+            margin-top: 30px;
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-btn:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 50px var(--gold);
+        }
+
+        /* Footer */
+        footer { background: var(--dark-blue); padding: 20px; text-align: center; color: rgba(255,255,255,0.6); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Royal Events</div>
+        <a href="index.html" class="nav-link">Back to Home</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>Illuminating Memories</h1>
+        <p>Premium Decor, Lighting, and Ambiance</p>
+    </header>
+
+    <!-- Hall & Home Decor -->
+    <section class="section-padding">
+        <h2 class="section-title">Hall & Home Transformations</h2>
+        <div class="decor-grid">
+            <div class="decor-card">
+                <img src="E:\halldecore.jpeg" alt="Hall Decor">
+                <div class="decor-overlay">
+                    <h3>Grand Hall Decor</h3>
+                    <p>Floral stages, thematic entrances, and aisle styling.</p>
+                </div>
+            </div>
+            <div class="decor-card">
+                <img src="E:\home decoration.jpeg" alt="Home Decor">
+                <div class="decor-overlay">
+                    <h3>Home Decorations</h3>
+                    <p>Dholki setup, marquee tents, and garden lighting.</p>
+                </div>
+            </div>
+            <div class="decor-card">
+                <img src="E:\fresh flower decore.jpeg" alt="Floral">
+                <div class="decor-overlay">
+                    <h3>Fresh Floral Art</h3>
+                    <p>Imported flowers tailored to your color theme.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Lighting Setup -->
+    <section class="lighting-section">
+        <h2 class="section-title" style="color:var(--gold)">Special Lighting Setup</h2>
+        <p style="margin-bottom: 30px;">Select a mood below to visualize the ambiance.</p>
+
+        <div class="simulator-container">
+            <div class="venue-bg">
+                <div class="light-overlay" id="lightOverlay"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="light-btn active" onclick="changeLight('none', this)">Natural</button>
+            <button class="light-btn" onclick="changeLight('warm', this)">Golden Hour (Warm)</button>
+            <button class="light-btn" onclick="changeLight('cool', this)">Moonlight (Cool)</button>
+            <button class="light-btn" onclick="changeLight('party', this)">Disco (Purple)</button>
+            <button class="light-btn" onclick="changeLight('romantic', this)">Romantic (Red)</button>
+        </div>
+    </section>
+
+    <!-- Room Decor (Bridal / Groom) -->
+    <section class="room-section">
+        <div class="tab-nav">
+            <div class="tab-btn active" onclick="switchTab('bridal', this)">Bridal Room</div>
+            <div class="tab-btn" onclick="switchTab('groom', this)">Groom Room</div>
+        </div>
+
+        <!-- Bridal Content -->
+        <div id="bridal" class="tab-content active">
+            <div class="room-text">
+                <h3>The Bridal Suite</h3>
+                <p>A serene, floral paradise designed for the perfect "getting ready" photos.</p>
+                <ul>
+                    <li><i class="fas fa-star"></i> Rose & Jasmine Bed Decor</li>
+                    <li><i class="fas fa-star"></i> Soft Vanity Lighting</li>
+                    <li><i class="fas fa-star"></i> Pastel Theme Aesthetics</li>
+                    <li><i class="fas fa-star"></i> "Bride to Be" Neon Signs</li>
+                </ul>
+            </div>
+            <div class="room-img">
+                <img src="C:\Users\ss\Downloads\room decor.jpeg" alt="Bridal Room">
+            </div>
+        </div>
+
+        <!-- Groom Content -->
+        <div id="groom" class="tab-content">
+            <div class="room-text">
+                <h3>The Groom's Lounge</h3>
+                <p>Minimalist, classy, and bold decorations for the modern groom.</p>
+                <ul>
+                    <li><i class="fas fa-star"></i> Black & Gold Balloon Arch</li>
+                    <li><i class="fas fa-star"></i> Rustic Wood Elements</li>
+                    <li><i class="fas fa-star"></i> Cigar & Lounge Setup</li>
+                    <li><i class="fas fa-star"></i> Warm Ambient Lighting</li>
+                </ul>
+            </div>
+            <div class="room-img">
+                <img src="C:\Users\ss\Downloads\groom room.jpg" alt="Groom Room">
+            </div>
+        </div>
+    </section>
+
+    <!-- Photoshoot Decor -->
+    <section class="photo-section">
+        <h2 class="section-title">Photoshoot Specific Decor</h2>
+        <div class="gallery">
+            <div class="gallery-item" style="background-image: url('E:\photoshot on floral swing.jpeg');">
+                <span class="gallery-text">Floral Swings</span>
+            </div>
+            <div class="gallery-item" style="background-image: url('E:\instagram booth.jpeg');">
+                <span class="gallery-text">Instagram Booths</span>
+            </div>
+            <div class="gallery-item" style="background-image: url('E:\vintage mirror photoshot.jpeg');">
+                <span class="gallery-text">Vintage Mirrors</span>
+            </div>
+            <div class="gallery-item" style="background-image: url('E:\light tunnel photoshot.jpeg');">
+                <span class="gallery-text">Light Tunnels</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fireworks & Dance Floor -->
+    <section class="party-section">
+        <div class="party-content">
+            <i class="fas fa-compact-disc fa-spin" style="font-size: 3rem; color: var(--gold); margin-bottom: 20px;"></i>
+            <h2>Fireworks & Dance Floor</h2>
+            <p style="margin-top: 15px;">LED Digital Dance Floors | Cold Fire Sparklers | Fog Machines</p>
+            <a href="#" class="glow-btn">Book The Vibe</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Royal Events Management</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Lighting Simulator Logic
+        function changeLight(mode, btn) {
+            const overlay = document.getElementById('lightOverlay');
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.light-btn').forEach(b => b.classList.remove('active'));
+            // Add active to clicked button
+            btn.classList.add('active');
+
+            // Apply colors based on mode
+            switch(mode) {
+                case 'warm':
+                    overlay.style.backgroundColor = 'rgba(255, 165, 0, 0.3)'; // Orange tint
+                    break;
+                case 'cool':
+                    overlay.style.backgroundColor = 'rgba(0, 0, 255, 0.2)'; // Blue tint
+                    break;
+                case 'party':
+                    overlay.style.backgroundColor = 'rgba(128, 0, 128, 0.4)'; // Purple tint
+                    break;
+                case 'romantic':
+                    overlay.style.backgroundColor = 'rgba(255, 0, 0, 0.2)'; // Red tint
+                    break;
+                default:
+                    overlay.style.backgroundColor = 'transparent';
+            }
+        }
+
+        // 2. Room Decor Tab Logic
+        function switchTab(tabName, btn) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            // Remove active style from buttons
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

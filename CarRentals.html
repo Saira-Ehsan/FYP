@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events | Luxury Fleet</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            --gold: #c5a059;
+            --dark-blue: #1a2a3a;
+            --cream: #f9f9f9;
+            --red-alert: #e74c3c;
+            --green-success: #27ae60;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- 2. NAVBAR --- */
+        .navbar {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-blue);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; color: var(--gold); font-weight: bold; }
+        .nav-link { color: white; text-decoration: none; border: 1px solid var(--gold); padding: 8px 20px; border-radius: 30px; transition: 0.3s; }
+        .nav-link:hover { background: var(--gold); color: var(--dark-blue); }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; color: white; }
+        .hero span { color: var(--gold); }
+        .hero p { font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* --- 4. FLEET INVENTORY (Logic Based) --- */
+        .fleet-section { padding: 5rem 10%; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--dark-blue); margin-bottom: 3rem; }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .car-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); border-color: var(--gold); }
+
+        .car-img-box {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .car-card:hover .car-img-box img { transform: scale(1.1); }
+
+        .car-details { padding: 20px; }
+        .car-name { font-size: 1.5rem; color: var(--dark-blue); margin-bottom: 5px; }
+        .car-price { color: var(--gold); font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; display: block; }
+        
+        .specs {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        /* Quantity Badge */
+        .stock-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--dark-blue);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+        }
+
+        .stock-badge.low { background: var(--red-alert); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% {opacity: 1;} 50% {opacity: 0.7;} 100% {opacity: 1;} }
+
+        /* Booking Button */
+        .btn-book {
+            width: 100%;
+            padding: 12px;
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-book:hover { background: var(--gold); }
+        .btn-book:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* --- 5. CAR DECORATION SHOWCASE --- */
+        .decor-section {
+            background: var(--dark-blue);
+            color: white;
+            padding: 5rem 10%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .decor-controls { flex: 1; min-width: 300px; }
+        .decor-display { flex: 1; min-width: 300px; }
+
+        .decor-controls h2 { color: var(--gold); font-size: 2.5rem; margin-bottom: 20px; }
+        .decor-controls p { margin-bottom: 30px; opacity: 0.8; }
+
+        .decor-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .decor-btn:hover, .decor-btn.active {
+            background: var(--gold);
+            color: var(--dark-blue);
+            border-color: var(--gold);
+        }
+
+        .decor-img-container {
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 20px 20px 0 rgba(197, 160, 89, 0.2);
+            position: relative;
+        }
+        
+        .decor-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* Footer */
+        footer { background: #111; color: #666; text-align: center; padding: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Royal Fleet</div>
+        <a href="index.html" class="nav-link">Back Home</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>Make a <span>Grand</span> Entrance</h1>
+        <p>Premium Luxury Cars & Bespoke Decorations</p>
+    </header>
+
+    <!-- Fleet Inventory -->
+    <section class="fleet-section">
+        <h2 class="section-title">Available Luxury Models</h2>
+        
+        <!-- Grid Generated by JS -->
+        <div class="fleet-grid" id="carGrid">
+            <!-- Cars will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Decoration Showcase -->
+    <section class="decor-section">
+        <div class="decor-controls">
+            <h2>Car Decorations</h2>
+            <p>Choose a style that matches your event theme. Click below to preview.</p>
+            
+            <button class="decor-btn active" onclick="changeDecor('floral', this)">
+                <span>Fresh Floral (Full)</span> <i class="fas fa-leaf"></i>
+            </button>
+            <button class="decor-btn" onclick="changeDecor('ribbon', this)">
+                <span>Elegant Ribbon & Net</span> <i class="fas fa-ribbon"></i>
+            </button>
+            <button class="decor-btn" onclick="changeDecor('minimal', this)">
+                <span>Minimalist (Just Married)</span> <i class="fas fa-heart"></i>
+            </button>
+        </div>
+
+        <div class="decor-display">
+            <div class="decor-img-container">
+                <img id="decorImage" src="E:\cardecore.jpeg" alt="Decor Style">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Royal Events Management. Drive with Elegance.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. CAR INVENTORY DATA ---
+        // We use an array of objects to simulate a database
+        const cars = [
+            {
+                
+                id: 1,
+                name: "Rolls Royce Phantom",
+                price: "Rs. 200,000",
+                image: "E:\Rolls Royce Phantom.jpeg",
+                seats: 4,
+                type: "Luxury",
+                quantity: 10 // Specific Quantity
+            },
+            {
+                id: 2,
+                name: "Audi A6 Limousine",
+                price: "Rs. 45,000",
+                image: "E:\audi.jpeg",
+                seats: 4,
+                type: "Sedan",
+                quantity: 5
+            },
+            {
+                id: 3,
+                name: "Toyota Land Cruiser V8",
+                price: "Rs. 35,000",
+                image: "E:\Toyota Land Cruiser V8.jpeg",
+                seats: 7,
+                type: "SUV",
+                quantity: 15
+            },
+            {
+                id: 4,
+                name: "Mercedes S-Class",
+                price: "Rs. 80,000",
+                image: "E:\merecedes.jpeg",
+                seats: 4,
+                type: "Luxury",
+                quantity: 1 // Low Stock
+            }
+        ];
+
+        // --- 2. RENDER CARS FUNCTION ---
+        const carGrid = document.getElementById('carGrid');
+
+        function renderCars() {
+            carGrid.innerHTML = ""; // Clear current list
+
+            cars.forEach(car => {
+                // Determine Badge Color based on Quantity
+                let badgeClass = "stock-badge";
+                let btnText = "Book for Event";
+                let disabled = "";
+                
+                if (car.quantity === 0) {
+                    badgeClass += " low"; // Red
+                    btnText = "Fully Booked";
+                    disabled = "disabled";
+                } else if (car.quantity < 2) {
+                    badgeClass += " low"; // Red warning
+                }
+
+                // Create HTML Card
+                const carCard = `
+                    <div class="car-card">
+                        <span class="${badgeClass}">
+                            ${car.quantity === 0 ? "Sold Out" : `${car.quantity} Available`}
+                        </span>
+                        
+                        <div class="car-img-box">
+                            <img src="${car.image}" alt="${car.name}">
+                        </div>
+                        
+                        <div class="car-details">
+                            <h3 class="car-name">${car.name}</h3>
+                            <span class="car-price">${car.price} / day</span>
+                            
+                            <div class="specs">
+                                <span><i class="fas fa-chair"></i> ${car.seats} Seats</span>
+                                <span><i class="fas fa-car"></i> ${car.type}</span>
+                                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            </div>
+
+                            <button class="btn-book" ${disabled} onclick="bookCar(${car.id})">
+                                ${btnText}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                carGrid.innerHTML += carCard;
+            });
+        }
+
+        // --- 3. BOOKING LOGIC (DECREMENT QUANTITY) ---
+        function bookCar(id) {
+            // Find the car in array
+            const carIndex = cars.findIndex(c => c.id === id);
+            
+            if (cars[carIndex].quantity > 0) {
+                // Decrease quantity
+                cars[carIndex].quantity--;
+                
+                // Show success message
+                alert(`You have booked the ${cars[carIndex].name}. \nRemaining Stock: ${cars[carIndex].quantity}`);
+                
+                // Re-render to update UI (numbers and buttons)
+                renderCars();
+            }
+        }
+
+        // --- 4. DECORATION SWITCHER ---
+        const decorImg = document.getElementById('decorImage');
+        
+        // Image URLs for decor
+        const decorStyles = {
+            floral: "E:\cardecore.jpeg", // Floral
+            ribbon: "E:\Elegent Ribbon And Net.jpeg", // Ribbon
+            minimal: "E:\justmarried.jpeg" // Just Married
+        };
+        
+        function changeDecor(style, btn) {
+            // Fade out
+            decorImg.style.opacity = 0;
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.decor-btn').forEach(b => b.classList.remove('active'));
+            // Add active to clicked
+            btn.classList.add('active');
+
+            setTimeout(() => {
+                // Change source
+                decorImg.src = decorStyles[style];
+                // Fade in
+                decorImg.style.opacity = 1;
+            }, 300); // Wait for fade out
+        }
+
+        // Initialize Page
+        renderCars();
+
+    </script>
+</body>
+</html>

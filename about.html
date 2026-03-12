@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Royal Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Hero Section --- */
+        .hero-about {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('E:\memories.jpeg');
+            background-attachment: fixed; /* Parallax Effect */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-about h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero-about p {
+            font-size: 1.2rem;
+            color: #c5a059;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Story Section (Split) --- */
+        .story-section {
+            display: flex;
+            align-items: center;
+            padding: 80px 10%;
+            background: #fff;
+        }
+
+        .story-text {
+            flex: 1;
+            padding-right: 50px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .story-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 20px 20px 0px #c5a059; /* Graphic Element */
+            transform: translateX(50px);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #1a2a3a;
+            margin-bottom: 20px;
+        }
+
+        /* --- Stats Bar --- */
+        .stats-bar {
+            background: #1a2a3a;
+            color: #c5a059;
+            display: flex;
+            justify-content: space-around;
+            padding: 50px 10%;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Team Section --- */
+        .team-section {
+            padding: 80px 10%;
+            background: #f9f9f9;
+            text-align: center;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #c5a059;
+            margin-bottom: 15px;
+        }
+
+        /* Animation Classes (triggered by JS) */
+        .visible {
+            opacity: 1 !important;
+            transform: translateY(0) translateX(0) !important;
+        }
+
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .story-section { flex-direction: column; }
+            .story-text { padding: 0; margin-bottom: 40px; }
+            .story-image img { box-shadow: 10px 10px 0px #c5a059; }
+            .stats-bar { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="hero-about">
+        <div>
+            <h1>We Craft Memories</h1>
+            <p>Since 2025</p>
+        </div>
+    </header>
+
+    <!-- Our Story -->
+    <section class="story-section">
+        <div class="story-text" id="textAnim">
+            <h2 class="section-title">Our Story</h2>
+            <p>
+                Royal Events started with a simple idea: that every Pakistani wedding deserves to be a fairytale. 
+                What began as a small team organizing Dholkis has grown into the country's premier event management firm.
+                <br><br>
+                We believe in the perfect blend of tradition and modernity. Whether it's the cultural richness of a Mayon 
+                or the sophistication of a Valima, we handle every detail with precision and love.
+            </p>
+        </div>
+        <div class="story-image" id="imgAnim">
+            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Wedding Setup">
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p>Weddings Planned</p>
+        </div>
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>Corporate Events</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Client Satisfaction</p>
+        </div>
+    </div>
+
+    <!-- Team -->
+    <section class="team-section">
+        <h2 class="section-title">Meet The Planners</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="E:\Saira.jpeg" alt="CEO">
+                <h4>Saira Ehsan</h4>
+                <p>Finance Manager</p>
+            </div>
+            <div class="team-member">
+                <img src="E:\aleeba.jpeg" alt="Manager">
+                <h4>Aleeba Saleem</h4>
+                <p>Operations Head</p>
+            </div>
+            <div class="team-member">
+                <img src="E:\tehmina.jpeg" alt="Designer">
+                <h4>Tehmina Zahoor</h4>
+                <p>Lead Event</p>
+            </div>
+            <div class="team-member">
+                <img src="E:\kainat.jpeg" alt="Designer">
+                <h4>Kainat Ashraf</h4>
+                <p>Lead Decorator</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Scroll Animation Logic
+        window.addEventListener('scroll', revealOnScroll);
+
+        function revealOnScroll() {
+            var reveals = [document.getElementById('textAnim'), document.getElementById('imgAnim')];
+            var windowHeight = window.innerHeight;
+            var elementVisible = 150;
+
+            reveals.forEach(element => {
+                var elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add("visible");
+                }
+            });
+        }
+        
+        // Trigger once on load in case user is already scrolled
+        revealOnScroll();
+    </script>
+</body>
+</html>

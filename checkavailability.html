@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Availability | Royal Events</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- THEME STYLES --- */
+        :root {
+            --gold: #c5a059;
+            --dark-blue: #1a2a3a;
+            --cream: #f9f9f9;
+            --success: #27ae60;
+            --error: #c0392b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(rgba(26, 42, 58, 0.8), rgba(26, 42, 58, 0.8)), 
+                        url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- AVAILABILITY CARD --- */
+        .check-card {
+            background: white;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            border-top: 5px solid var(--gold);
+        }
+
+        .check-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-blue);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .check-card p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Form Elements */
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+        }
+
+        select, input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            background-color: #f9f9f9;
+        }
+
+        select:focus, input[type="date"]:focus {
+            border-color: var(--gold);
+            background-color: white;
+        }
+
+        /* Buttons */
+        .btn-check {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-check:hover {
+            background: var(--gold);
+        }
+
+        .btn-home {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .btn-home:hover { color: var(--dark-blue); }
+
+        /* --- STATUS MESSAGES --- */
+        .status-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none; /* Hidden by default */
+            font-weight: bold;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .status-available {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .status-booked {
+            background-color: rgba(192, 57, 43, 0.1);
+            color: var(--error);
+            border: 1px solid var(--error);
+        }
+
+        .proceed-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--success);
+            color: white;
+            padding: 8px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="check-card">
+        <h2>Check Availability</h2>
+        <p>Select a venue and date to see if it's free.</p>
+
+        <!-- Selection Form -->
+        <div class="input-group">
+            <label>Select Venue</label>
+            <select id="venueSelect">
+                <option value="Arena Grande">Arena Grande (Sargodha)</option>
+                <option value="Silver Palm Marquee">Silver Palm Marquee</option>
+                <option value="Shahi Lal Qilla">Shahi Lal Qilla</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Select Event Date</label>
+            <input type="date" id="dateSelect">
+        </div>
+
+        <button class="btn-check" onclick="checkDate()">
+            <i class="fas fa-calendar-check"></i> Check Now
+        </button>
+
+        <!-- Result Display -->
+        <div id="resultBox" class="status-box">
+            <!-- Message will appear here via JS -->
+        </div>
+
+        <a href="index.html" class="btn-home">← Back to Main Page</a>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Set Minimum Date to Today (Prevent past dates)
+        const dateInput = document.getElementById('dateSelect');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // 2. Simulated Database of Booked Dates
+        // Format: 'YYYY-MM-DD'
+        const bookedDates = {
+            "Arena Grande": ["2025-12-25", "2025-12-31", "2026-01-01"],
+            "Silver Palm Marquee": ["2025-11-15", "2025-12-25"],
+            "Shahi Lal Qilla": ["2025-10-10"]
+        };
+
+        // 3. The Check Function
+        function checkDate() {
+            const venue = document.getElementById('venueSelect').value;
+            const date = document.getElementById('dateSelect').value;
+            const resultBox = document.getElementById('resultBox');
+
+            // Validation: Did user pick a date?
+            if (!date) {
+                alert("Please select a date first.");
+                return;
+            }
+
+            // Reset Box
+            resultBox.style.display = 'block';
+            resultBox.className = 'status-box'; // remove colors
+            resultBox.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking database...';
+
+            // Simulate Loading Delay
+            setTimeout(() => {
+                // Check if the selected date exists in the "bookedDates" array for that venue
+                const isBooked = bookedDates[venue] && bookedDates[venue].includes(date);
+
+                if (isBooked) {
+                    // -- RESULT: BOOKED --
+                    resultBox.classList.add('status-booked');
+                    resultBox.innerHTML = `
+                        <i class="fas fa-times-circle"></i> Sorry! <br>
+                        <strong>${venue}</strong> is already booked on <strong>${date}</strong>.
+                        <br><span style="font-size:0.8rem; font-weight:normal;">Please choose another date.</span>
+                    `;
+                } else {
+                    // -- RESULT: AVAILABLE --
+                    resultBox.classList.add('status-available');
+                    resultBox.innerHTML = `
+                        <i class="fas fa-check-circle"></i> Good News! <br>
+                        <strong>${venue}</strong> is available on <strong>${date}</strong>.
+                        <br><br>
+                        <a href="index.html#contact" class="proceed-btn">Proceed to Booking</a>
+                    `;
+                }
+            }, 800); // 0.8 second delay for realism
+        }
+    </script>
+
+</body>
+</html>

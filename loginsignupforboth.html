@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events | Login</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. CSS STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a2a3a; 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Card */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #c5a059;
+            padding: 40px;
+            width: 400px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Role Switcher */
+        .role-box {
+            display: flex;
+            background: #0f1821;
+            padding: 5px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            border: 1px solid #c5a059;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .role-btn.active {
+            background: #c5a059;
+            color: #1a2a3a;
+        }
+
+        /* Mode Switcher */
+        .mode-links {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .mode-links span {
+            cursor: pointer;
+            margin: 0 10px;
+            color: #ccc;
+            padding-bottom: 5px;
+        }
+        .mode-links span.active {
+            color: #c5a059;
+            border-bottom: 2px solid #c5a059;
+            font-weight: bold;
+        }
+
+        /* Inputs */
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #fff;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        /* Hidden Fields */
+        .hidden { display: none; }
+
+        /* Custom Input Wrapper (For the 'Other' field) */
+        .custom-input-wrapper {
+            position: relative;
+            margin-bottom: 15px;
+            display: none; /* Hidden by default */
+        }
+        
+        .custom-input-wrapper input {
+            margin-bottom: 0; /* Wrapper handles margin */
+            padding-right: 35px; /* Space for the X icon */
+            border: 1px solid #c5a059; /* Highlight border */
+        }
+
+        .reset-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c5a059;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .reset-icon:hover { color: #d4af37; }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: #c5a059;
+            color: #1a2a3a;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-submit:hover {
+            background: white;
+        }
+
+        h2 { font-family: 'Playfair Display', serif; color: #c5a059; margin-bottom: 5px; }
+        p { font-size: 0.8rem; color: #aaa; margin-bottom: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- 1. ROLE SWITCHER -->
+        <div class="role-box">
+            <button class="role-btn active" id="btnCustomer" onclick="selectRole('customer')">Customer</button>
+            <button class="role-btn" id="btnVendor" onclick="selectRole('vendor')">Vendor</button>
+        </div>
+
+        <!-- 2. TITLE -->
+        <h2 id="headerTitle">Welcome Back</h2>
+        <p id="headerSub">Login to your account</p>
+
+        <!-- 3. MODE LINKS -->
+        <div class="mode-links">
+            <span id="linkLogin" class="active" onclick="selectMode('login')">Login</span>
+            <span id="linkSignup" onclick="selectMode('signup')">Sign Up</span>
+        </div>
+
+        <!-- 4. FORM -->
+        <form id="mainForm">
+            
+            <!-- VENDOR EXTRA FIELDS -->
+            <div id="vendorFields" class="hidden">
+                <input type="text" id="businessName" placeholder="Business Name">
+                
+                <!-- The Dropdown -->
+                <select id="serviceSelect" onchange="checkService(this)">
+                    <option value="" disabled selected>Select Service Category</option>
+                    <option value="Catering">Catering</option>
+                    <option value="Decoration">Decoration</option>
+                    <option value="Photography">Photography</option>
+                    <option value="Venue">Venue</option>
+                    <option value="Car Rental">Car Rental</option>
+                    <option value="other">Other (Type Custom...)</option>
+                </select>
+
+                <!-- The "Other" Input (Replaces Dropdown) -->
+                <div id="otherInputContainer" class="custom-input-wrapper">
+                    <input type="text" id="otherServiceInput" placeholder="Type your service...">
+                    <i class="fas fa-times-circle reset-icon" onclick="resetDropdown()" title="Back to list"></i>
+                </div>
+            </div>
+
+            <!-- SIGNUP EXTRA FIELDS -->
+            <div id="signupFields" class="hidden">
+                <input type="text" id="fullName" placeholder="Full Name">
+            </div>
+
+            <!-- COMMON FIELDS -->
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Password" required>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Sign In</button>
+        </form>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let currentRole = 'customer';
+        let currentMode = 'login';
+
+        // 1. Switch Role
+        function selectRole(role) {
+            currentRole = role;
+            if(role === 'customer') {
+                document.getElementById('btnCustomer').classList.add('active');
+                document.getElementById('btnVendor').classList.remove('active');
+            } else {
+                document.getElementById('btnVendor').classList.add('active');
+                document.getElementById('btnCustomer').classList.remove('active');
+            }
+            updateUI();
+        }
+
+        // 2. Switch Mode
+        function selectMode(mode) {
+            currentMode = mode;
+            if(mode === 'login') {
+                document.getElementById('linkLogin').classList.add('active');
+                document.getElementById('linkSignup').classList.remove('active');
+            } else {
+                document.getElementById('linkSignup').classList.add('active');
+                document.getElementById('linkLogin').classList.remove('active');
+            }
+            updateUI();
+        }
+
+        // 3. Logic for "Other" Service
+        function checkService(selectObject) {
+            const dropdown = document.getElementById('serviceSelect');
+            const customInputDiv = document.getElementById('otherInputContainer');
+            const customInput = document.getElementById('otherServiceInput');
+
+            if (selectObject.value === "other") {
+                // Hide Dropdown
+                dropdown.style.display = "none";
+                // Show Text Input
+                customInputDiv.style.display = "block";
+                customInput.focus(); // Automatically click inside box
+                customInput.required = true;
+            }
+        }
+
+        function resetDropdown() {
+            const dropdown = document.getElementById('serviceSelect');
+            const customInputDiv = document.getElementById('otherInputContainer');
+            const customInput = document.getElementById('otherServiceInput');
+
+            // Hide Text Input
+            customInputDiv.style.display = "none";
+            customInput.value = ""; // Clear text
+            customInput.required = false;
+
+            // Show Dropdown
+            dropdown.style.display = "block";
+            dropdown.value = ""; // Reset selection
+        }
+
+        // 4. Update UI
+        function updateUI() {
+            const vendorDiv = document.getElementById('vendorFields');
+            const signupDiv = document.getElementById('signupFields');
+            const title = document.getElementById('headerTitle');
+            const sub = document.getElementById('headerSub');
+            const btn = document.getElementById('submitBtn');
+
+            if(currentRole === 'vendor' && currentMode === 'signup') {
+                vendorDiv.style.display = 'block';
+            } else {
+                vendorDiv.style.display = 'none';
+            }
+
+            if(currentMode === 'signup') {
+                signupDiv.style.display = 'block';
+                btn.innerText = "Create Account";
+                
+                if(currentRole === 'customer') {
+                    title.innerText = "Join Royal Events";
+                    sub.innerText = "Plan your wedding with us";
+                } else {
+                    title.innerText = "Partner Registration";
+                    sub.innerText = "Grow your business";
+                }
+            } else {
+                signupDiv.style.display = 'none';
+                btn.innerText = "Sign In";
+                title.innerText = "Welcome Back";
+                sub.innerText = "Please login to continue";
+            }
+        }
+
+         // 5. FORM SUBMISSION & REDIRECTION LOGIC
+        document.getElementById('mainForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop page from refreshing
+
+            // DEBUGGING: Remove this later if you want
+            console.log("Submitting as: " + currentRole);
+
+            if (currentRole === 'vendor') {
+                alert("Redirecting to Vendor Panel...");
+                // Go to Vendor Dashboard
+                window.location.href = "vendorpannel.html"; 
+            } else {
+                alert("Redirecting to Home Page...");
+                // Go to Customer Home Page
+                window.location.href = "index.html"; 
+            }
+        });
+
+    </script>
+
+</body>
+</html>

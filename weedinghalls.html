@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events | Venues & Halls</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. AESTHETIC THEME SETUP --- */
+        :root {
+            --gold: #c5a059;
+            --dark-blue: #1a2a3a;
+            --cream: #f9f9f9;
+            --text-dark: #222;
+            --transition: all 0.4s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- 2. NAVIGATION (Simplified) --- */
+        .navbar {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-blue);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; color: var(--gold); font-weight: bold; }
+        .nav-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+        .nav-btn:hover { background: var(--gold); color: var(--dark-blue); }
+
+        /* --- 3. HERO SECTION (Destination Weddings) --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('E:\main image of halls.jpeg');
+            background-attachment: fixed; /* Parallax */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 10px; opacity: 0; animation: fadeUp 1s forwards; }
+        .hero p { font-size: 1.2rem; letter-spacing: 2px; color: var(--gold); opacity: 0; animation: fadeUp 1s 0.3s forwards; }
+        
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(30px); } }
+
+        /* --- 4. TOP POPULAR HALLS (Cards) --- */
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--dark-blue); margin: 4rem 0 2rem; }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 5% 4rem;
+        }
+        .venue-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            position: relative;
+        }
+        .venue-card:hover { transform: translateY(-10px); }
+        .venue-img { height: 250px; width: 100%; object-fit: cover; }
+        .venue-info { padding: 1.5rem; }
+        .venue-price { position: absolute; top: 10px; right: 10px; background: var(--gold); color: white; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
+        .btn-book {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: var(--dark-blue);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 10px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-book:hover { background: var(--gold); }
+
+        /* --- 5. DAY / NIGHT INTERACTIVE SWITCH --- */
+        .day-night-section {
+            padding: 4rem 5%;
+            text-align: center;
+            background: #f0f0f0;
+            transition: background 0.5s;
+        }
+        /* Dynamic Background Classes */
+        .mode-day { background: #fffcf5; color: #333; }
+        .mode-night { background: #111; color: #f4f4f4 !important; }
+        .mode-night h2 { color: var(--gold); }
+
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .switch-label { margin: 0 15px; font-weight: bold; font-size: 1.2rem; }
+        
+        /* The Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #87CEEB; /* Sky Blue */
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        input:checked + .slider { background-color: #1a2a3a; } /* Night Blue */
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        /* The Changing Image */
+        .visual-box {
+            max-width: 800px;
+            height: 400px;
+            margin: 0 auto;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.5s ease-in-out;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .visual-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* --- 6. INTERACTIVE SITTING PLAN --- */
+        .sitting-section { padding: 4rem 5%; background: white; }
+        .sitting-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .controls { flex: 1; min-width: 300px; }
+        .layout-display { 
+            flex: 2; 
+            min-width: 300px; 
+            height: 400px; 
+            background: #f4f4f4; 
+            border: 2px dashed #ccc; 
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .layout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.1rem;
+            border-radius: 5px;
+        }
+        .layout-btn:hover, .layout-btn.active {
+            background: var(--dark-blue);
+            color: white;
+            border-color: var(--dark-blue);
+        }
+        .layout-btn i { margin-right: 10px; color: var(--gold); }
+
+        /* CSS Diagrams for Tables */
+        .table-round {
+            width: 60px; height: 60px; border-radius: 50%; background: white; border: 3px solid var(--gold);
+            position: absolute; display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .table-long {
+            width: 120px; height: 40px; background: white; border: 3px solid var(--dark-blue);
+            position: absolute;
+        }
+        /* Layout Grid Simulation */
+        .layout-grid { width: 100%; height: 100%; position: relative; display: none; }
+        .layout-grid.show { display: block; animation: popIn 0.5s; }
+        @keyframes popIn { from {opacity: 0; transform: scale(0.9);} to {opacity: 1; transform: scale(1);} }
+
+        /* --- 7. BRIDAL & GROOM ENTRY CONCEPTS --- */
+        .entry-section { padding: 4rem 5%; background: var(--dark-blue); color: white; }
+        .entry-section h2 { color: var(--gold); text-align: center; margin-bottom: 3rem; }
+        
+        .concepts-flex {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .concept-card {
+            width: 300px;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .concept-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .concept-card:hover img { transform: scale(1.1); filter: brightness(0.6); }
+        
+        .concept-text {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, black);
+            transition: 0.5s;
+        }
+        .concept-card:hover .concept-text { bottom: 0; }
+        .concept-text h3 { color: var(--gold); margin-bottom: 5px; }
+
+        /* Footer */
+        footer { background: #111; color: #888; text-align: center; padding: 2rem; margin-top: 2rem; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Royal Events</div>
+        <a href="index.html" class="nav-btn">Back Home</a>
+    </nav>
+
+    <!-- Destination Wedding Hero -->
+    <header class="hero">
+        <h1>Destination Weddings</h1>
+        <p>From the Mountains of Murree to the Forts of Lahore</p>
+    </header>
+
+    <!-- Top Popular Halls -->
+    <section class="section-padding">
+        <h2 class="section-title">Top Popular Halls</h2>
+        <div class="cards-grid">
+            <!-- Hall 1 -->
+            <div class="venue-card">
+                <span class="venue-price">Rs. 5000/head</span>
+                <img src="E:\arena.jpeg" class="venue-img" alt="Pearl Continental">
+                <div class="venue-info">
+                    <h3>Arena Grande</h3>
+                    <p><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Event Venue, Sargodha</p>
+                    <p><i class="fas fa-users" style="color:var(--gold)"></i> Capacity: 1200 Guests</p>
+                     <a href="E:\checkavailability.html" class="btn-book">Check Availability</a>
+                </div>
+            </div>
+            <!-- Hall 2 -->
+            <div class="venue-card">
+                <span class="venue-price">Rs. 3500/head</span>
+                <img src="E:\silverpalm.jpeg" class="venue-img" alt="Marquee">
+                <div class="venue-info">
+                    <h3>Silver Palm Marquee</h3>
+                    <p><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Highway Road, Sargodha</p>
+                    <p><i class="fas fa-users" style="color:var(--gold)"></i> Capacity: 800 Guests</p>
+                    <a href="E:\checkavailability.html" class="btn-book">Check Availability</a>
+                </div>
+            </div>
+            <!-- Hall 3 -->
+            <div class="venue-card">
+                <span class="venue-price">Rs. 4200/head</span>
+                <img src="E:\lalqilla.jpeg" class="venue-img" alt="Outdoor">
+                <div class="venue-info">
+                    <h3>Shahi Lal Qilla </h3>
+                    <p><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Sargodha Road</p>
+                    <p><i class="fas fa-users" style="color:var(--gold)"></i> Capacity: 1500 Guests</p>
+                    <a href="E:\checkavailability.html" class="btn-book">Check Availability</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Day / Night Switch -->
+    <section class="day-night-section" id="dayNightSection">
+        <h2 class="section-title">Day vs Night Ambience</h2>
+        
+        <div class="toggle-container">
+            <span class="switch-label">Day Event</span>
+            <label class="switch">
+                <input type="checkbox" id="modeToggle">
+                <span class="slider"></span>
+                   
+            </label>
+            <span class="switch-label">Night Event</span>
+        </div>
+
+        <div class="visual-box" id="venueImage" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0202128?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');">
+            <div class="visual-overlay" id="visualText">Natural Sunlight Setup</div>
+        </div>
+        
+        <p style="margin-top:20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Experience the magic of your venue changing from a sun-kissed floral paradise to a dramatic, light-filled evening gala.
+        </p>
+    </section>
+
+    <!-- Custom Sitting Plans -->
+    <section class="sitting-section">
+        <h2 class="section-title">Custom Sitting Plans</h2>
+        <div class="sitting-container">
+            <div class="controls">
+                <p style="margin-bottom: 20px;">Choose a layout to visualize:</p>
+                <div class="layout-btn active" onclick="showLayout('banquet')">
+                    <i class="fas fa-utensils"></i> Round Table (Banquet)
+                </div>
+                <div class="layout-btn" onclick="showLayout('theatre')">
+                    <i class="fas fa-chair"></i> Theatre Style (Nikkah)
+                </div>
+                <div class="layout-btn" onclick="showLayout('long')">
+                    <i class="fas fa-grip-lines"></i> Long Tables (Royal)
+                </div>
+            </div>
+
+            <div class="layout-display">
+                <!-- Banquet Diagram -->
+                <div id="banquet" class="layout-grid show">
+                    <div class="table-round" style="top:20%; left:20%;">1</div>
+                    <div class="table-round" style="top:20%; left:60%;">2</div>
+                    <div class="table-round" style="top:60%; left:20%;">3</div>
+                    <div class="table-round" style="top:60%; left:60%;">4</div>
+                    <div style="position:absolute; bottom:10px; width:100%; text-align:center; font-weight:bold; color:#888;">Stage Area</div>
+                </div>
+                <!-- Theatre Diagram -->
+                <div id="theatre" class="layout-grid">
+                    <div style="position:absolute; top:20%; left:10%; right:10%; height:10px; background:#ccc; border-radius:5px;"></div>
+                    <div style="position:absolute; top:30%; left:10%; right:10%; height:10px; background:#ccc; border-radius:5px;"></div>
+                    <div style="position:absolute; top:40%; left:10%; right:10%; height:10px; background:#ccc; border-radius:5px;"></div>
+                    <div style="position:absolute; top:50%; left:10%; right:10%; height:10px; background:#ccc; border-radius:5px;"></div>
+                    <div style="position:absolute; bottom:20px; width:200px; height:40px; background:var(--gold); left:50%; transform:translateX(-50%); color:white; display:flex; align-items:center; justify-content:center;">Stage</div>
+                </div>
+                <!-- Long Table Diagram -->
+                <div id="long" class="layout-grid">
+                    <div class="table-long" style="top:30%; left:50%; transform:translateX(-50%)">Family</div>
+                    <div class="table-long" style="top:50%; left:30%;">Guests</div>
+                    <div class="table-long" style="top:50%; left:70%; transform:translateX(-100%)">Guests</div>
+                    <div style="position:absolute; top:10px; width:100%; text-align:center; font-weight:bold;">Head Table</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bridal & Groom Entry Concepts -->
+    <section class="entry-section">
+        <h2>Grand Entry Concepts</h2>
+        <div class="concepts-flex">
+            <div class="concept-card">
+                <img src="E:\fireworks walk.jpeg" alt="Fireworks">
+                <div class="concept-text">
+                    <h3>Fireworks Walk</h3>
+                    <p>Walk under a canopy of cold fire sparklers.</p>
+                </div>
+            </div>
+            <div class="concept-card">
+                <img src="E:\vintage arrival.jpeg" alt="Vintage Car">
+                <div class="concept-text">
+                    <h3>Vintage Arrival</h3>
+                    <p>Arrive in a 1950s Rolls Royce or Horse Carriage.</p>
+                </div>
+            </div>
+            <div class="concept-card">
+                <img src="E:\phoolon ki chadar.jpeg" alt="Floral Umbrella">
+                <div class="concept-text">
+                    <h3>Phoolon Ki Chaadar</h3>
+                    <p>Traditional floral canopy entry with brothers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Royal Events Management</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Day / Night Toggle Logic
+        const toggle = document.getElementById('modeToggle');
+        const section = document.getElementById('dayNightSection');
+        const img = document.getElementById('venueImage');
+        const text = document.getElementById('visualText');
+
+        // Image URLs
+        const dayImg = "E:\DAY time Ambience.jpeg";
+        const nightImg = "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80";
+
+        toggle.addEventListener('change', () => {
+            if(toggle.checked) {
+                // Night Mode
+                section.classList.remove('mode-day');
+                section.classList.add('mode-night');
+                img.style.backgroundImage = `url('${nightImg}')`;
+                text.innerText = "Dramatic Night Lighting";
+            } else {
+                // Day Mode
+                section.classList.remove('mode-night');
+                section.classList.add('mode-day');
+                img.style.backgroundImage = `url('${dayImg}')`;
+                text.innerText = "Natural Sunlight Setup";
+            }
+        });
+
+        // 2. Sitting Plan Logic
+        function showLayout(type) {
+            // Hide all layouts
+            document.querySelectorAll('.layout-grid').forEach(div => div.classList.remove('show'));
+            // Remove active class from buttons
+            document.querySelectorAll('.layout-btn').forEach(btn => btn.classList.remove('active'));
+
+            // Show selected
+            document.getElementById(type).classList.add('show');
+            // Add active class to clicked button (simple way using event is better, but this works for inline)
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

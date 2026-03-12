@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Royal Events</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            background-color: #fff;
+        }
+
+        /* --- Left Side: Image --- */
+        .split-left {
+            width: 50%;
+            background: linear-gradient(rgba(26, 42, 58, 0.6), rgba(26, 42, 58, 0.9)),
+                        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .split-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #c5a059; /* Gold */
+            margin-bottom: 1rem;
+        }
+
+        .split-left p {
+            font-size: 1.1rem;
+            max-width: 400px;
+            opacity: 0.9;
+        }
+
+        /* --- Right Side: Form --- */
+        .split-right {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fdfdfd;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+        }
+
+        .login-header {
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #1a2a3a;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 10px;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 15px;
+            left: 10px;
+            color: #999;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        /* Animation for Floating Label */
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label {
+            top: -10px;
+            font-size: 0.8rem;
+            color: #c5a059;
+        }
+
+        .input-group input:focus {
+            border-bottom: 2px solid #c5a059;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 15px;
+            cursor: pointer;
+            color: #1a2a3a;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: #1a2a3a;
+            color: #c5a059;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: #c5a059;
+            color: #1a2a3a;
+        }
+
+        .links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .links a {
+            color: #1a2a3a;
+            text-decoration: none;
+        }
+        
+        .links a:hover {
+            color: #c5a059;
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .split-left, .split-right { width: 100%; height: 50vh; }
+            .split-left h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-left">
+        <h1>Royal Events</h1>
+        <p>Log in to manage your bookings, guest lists, and dream decorations.</p>
+    </div>
+
+    <div class="split-right">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Welcome Back</h2>
+                <p style="color: #666;">Please enter your details.</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="email" id="email" required>
+                    <label>Email Address</label>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="password" required>
+                    <label>Password</label>
+                    <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                </div>
+
+                <button type="submit" class="btn-login">SIGN IN</button>
+                
+                <div class="links">
+                    <a href="#">Forgot Password?</a>
+                    <a href="signup.html">Create Account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        const togglePassword = document.querySelector('#togglePassword');
+        const password = document.querySelector('#password');
+
+        togglePassword.addEventListener('click', function () {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // Form Submission Simulation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.btn-login');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+            btn.style.background = '#c5a059';
+            btn.style.color = '#fff';
+            
+            setTimeout(() => {
+                alert("Login Successful! Redirecting...");
+                window.location.href = "index.html"; // Change to your home page
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

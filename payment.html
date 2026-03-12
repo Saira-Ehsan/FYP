@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Royal Events</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            --gold: #c5a059;
+            --dark-blue: #1a2a3a;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --jazz-red: #bf202f;
+            --easy-green: #37c358;
+            --paypal-blue: #003087;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--light-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- 2. MAIN CONTAINER --- */
+        .checkout-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        /* --- 3. LEFT SIDE: ORDER SUMMARY --- */
+        .order-summary {
+            background: var(--dark-blue);
+            color: white;
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .order-summary h2 { color: var(--gold); margin-bottom: 20px; }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .total-price {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            display: flex; justify-content: space-between;
+        }
+
+        .secure-badge {
+            margin-top: 50px;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        .secure-badge i { font-size: 2rem; display: block; margin-bottom: 10px; color: var(--gold); }
+
+        /* --- 4. RIGHT SIDE: PAYMENT FORMS --- */
+        .payment-section {
+            flex: 1.5;
+            min-width: 350px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .payment-title { font-size: 1.8rem; color: var(--dark-blue); margin-bottom: 25px; }
+
+        /* Method Selector (Icons) */
+        .methods-grid {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .method-btn {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            opacity: 0.6;
+            filter: grayscale(100%);
+        }
+
+        .method-btn img { height: 30px; object-fit: contain; }
+        .method-btn small { display: block; margin-top: 5px; font-size: 0.8rem; font-weight: bold; }
+
+        .method-btn.active, .method-btn:hover {
+            border-color: var(--dark-blue);
+            opacity: 1;
+            filter: grayscale(0%);
+            background: #f9f9f9;
+            transform: translateY(-2px);
+        }
+
+        /* Form Inputs */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 8px; color: #555; }
+        
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-box:focus { border-color: var(--gold); box-shadow: 0 0 5px rgba(197, 160, 89, 0.3); }
+
+        .row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+
+        /* Pay Button */
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-pay:hover { background: var(--gold); }
+
+        /* --- 5. DIFFERENT FORMS LOGIC --- */
+        .payment-form { display: none; animation: fadeIn 0.5s; }
+        .payment-form.active { display: block; }
+
+        /* Mobile Wallet Styles */
+        .wallet-banner {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .wallet-logo { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.8rem; }
+        .jazz-bg { background: var(--jazz-red); }
+        .easy-bg { background: var(--easy-green); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- 6. SUCCESS SCREEN (Hidden initially) --- */
+        #successScreen {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .check-icon {
+            font-size: 4rem; color: var(--easy-green);
+            margin-bottom: 20px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        
+        .receipt-box {
+            background: #f9f9f9; padding: 20px; border: 1px dashed #ccc;
+            margin-top: 20px; text-align: left;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="checkout-container">
+        
+        <!-- LEFT: ORDER SUMMARY -->
+        <div class="order-summary">
+            <h2>Booking Summary</h2>
+            <div class="summary-item">
+                <span>Event Type</span>
+                <span>Wedding (Barat)</span>
+            </div>
+            <div class="summary-item">
+                <span>Booking ID</span>
+                <span>#ROYAL-8821</span>
+            </div>
+            <div class="summary-item">
+                <span>Advance (25%)</span>
+                <span>Rs. 50,000</span>
+            </div>
+            <div class="summary-item">
+                <span>Platform Fee</span>
+                <span>Rs. 500</span>
+            </div>
+
+            <div class="total-price">
+                <span>Total Payable</span>
+                <span>Rs. 50,500</span>
+            </div>
+
+            <div class="secure-badge">
+                <i class="fas fa-lock"></i>
+                <p>256-Bit SSL Encrypted Payment<br>Your data is 100% Secure.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT: PAYMENT PROCESSING -->
+        <div class="payment-section" id="paymentUI">
+            <h3 class="payment-title">Select Payment Method</h3>
+
+            <!-- Method Selection Icons -->
+            <div class="methods-grid">
+                <div class="method-btn active" onclick="switchMethod('card', this)">
+                    <i class="fas fa-credit-card" style="font-size: 24px; color: #003087;"></i>
+                    <small>Card / PayPal</small>
+                </div>
+                <div class="method-btn" onclick="switchMethod('jazzcash', this)">
+                    <i class="fas fa-music" style="font-size: 24px; color: #bf202f;"></i>
+                    <small>JazzCash</small>
+                </div>
+                <div class="method-btn" onclick="switchMethod('easypaisa', this)">
+                    <i class="fas fa-wallet" style="font-size: 24px; color: #37c358;"></i>
+                    <small>Easypaisa</small>
+                </div>
+            </div>
+
+            <!-- FORM 1: CREDIT CARD / PAYPAL -->
+            <form id="cardForm" class="payment-form active" onsubmit="processPayment(event, 'Credit Card')">
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" class="input-box" placeholder="e.g. Ali Khan" required>
+                </div>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" class="input-box" placeholder="0000 0000 0000 0000" maxlength="19" id="cardNum">
+                </div>
+                <div class="row">
+                    <div class="col form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" class="input-box" placeholder="MM / YY" maxlength="5">
+                    </div>
+                    <div class="col form-group">
+                        <label>CVV</label>
+                        <input type="password" class="input-box" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+                <button type="submit" class="btn-pay">Pay Rs. 50,500</button>
+            </form>
+
+            <!-- FORM 2: JAZZCASH -->
+            <form id="jazzForm" class="payment-form" onsubmit="processPayment(event, 'JazzCash')">
+                <div class="wallet-banner">
+                    <div class="wallet-logo jazz-bg">JC</div>
+                    <div>
+                        <strong>JazzCash Mobile Account</strong>
+                        <p style="font-size: 0.8rem; color: #666;">Enter number to receive MPIN prompt.</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>JazzCash Mobile Number</label>
+                    <input type="text" class="input-box" placeholder="03XX XXXXXXX" maxlength="11" required>
+                </div>
+                <div class="form-group">
+                    <label>CNIC (Last 6 Digits) - Optional</label>
+                    <input type="text" class="input-box" placeholder="XXXXXX">
+                </div>
+                <button type="submit" class="btn-pay" style="background-color: var(--jazz-red);">Pay with JazzCash</button>
+            </form>
+
+            <!-- FORM 3: EASYPAISA -->
+            <form id="easyForm" class="payment-form" onsubmit="processPayment(event, 'Easypaisa')">
+                <div class="wallet-banner">
+                    <div class="wallet-logo easy-bg">EP</div>
+                    <div>
+                        <strong>Easypaisa Wallet</strong>
+                        <p style="font-size: 0.8rem; color: #666;">Secure payment via Telenor Bank.</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Easypaisa Mobile Number</label>
+                    <input type="text" class="input-box" placeholder="03XX XXXXXXX" maxlength="11" required>
+                </div>
+                <button type="submit" class="btn-pay" style="background-color: var(--easy-green);">Pay with Easypaisa</button>
+            </form>
+
+        </div>
+
+        <!-- SUCCESS SCREEN (Replaces Payment Section) -->
+        <div id="successScreen">
+            <i class="fas fa-check-circle check-icon"></i>
+            <h2 style="color: var(--dark-blue);">Payment Successful!</h2>
+            <p>Your booking has been confirmed.</p>
+            
+            <div class="receipt-box">
+                <p><strong>Transaction ID:</strong> <span id="transID">TXN-882910</span></p>
+                <p><strong>Paid Via:</strong> <span id="paidVia">Credit Card</span></p>
+                <p><strong>Amount:</strong> Rs. 50,500</p>
+                <p><strong>Date:</strong> <span id="payDate"></span></p>
+            </div>
+
+            <a href="index.html" class="btn-pay" style="display:inline-block; margin-top: 20px; text-decoration:none;">Download Receipt & Return Home</a>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Switch between Payment Methods (Tabs)
+        function switchMethod(method, btn) {
+            // Hide all forms
+            document.querySelectorAll('.payment-form').forEach(form => form.classList.remove('active'));
+            // Remove active state from buttons
+            document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+
+            // Show selected form
+            if (method === 'card') document.getElementById('cardForm').classList.add('active');
+            if (method === 'jazzcash') document.getElementById('jazzForm').classList.add('active');
+            if (method === 'easypaisa') document.getElementById('easyForm').classList.add('active');
+
+            // Set button active
+            btn.classList.add('active');
+        }
+
+        // 2. Format Card Number (Spacing every 4 digits)
+        document.getElementById('cardNum').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        // 3. Process Payment Simulation
+        function processPayment(e, method) {
+            e.preventDefault(); // Stop actual form submission
+            
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+
+            // Loading State
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            // Simulate Delay (2.5 seconds)
+            setTimeout(() => {
+                // Hide Form UI
+                document.getElementById('paymentUI').style.display = 'none';
+                // Show Success Screen
+                document.getElementById('successScreen').style.display = 'block';
+
+                // Fill Receipt Data
+                document.getElementById('paidVia').innerText = method;
+                document.getElementById('transID').innerText = "TXN-" + Math.floor(Math.random() * 1000000);
+                document.getElementById('payDate').innerText = new Date().toLocaleDateString();
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events | Service Agreement</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. GLOBAL VARIABLES & RESET
+           ========================================= */
+        :root {
+            --gold: #c5a059;
+            --dark-blue: #1a2a3a;
+            --paper-bg: #fdfbf7;
+            --text-dark: #222;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--dark-blue);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* =========================================
+           2. VIEW 1: THE BUTTON LANDING PAGE
+           ========================================= */
+        #landing-view {
+            height: 100vh;
+            display: flex; /* Flexbox centers the button */
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(26, 42, 58, 0.9), rgba(26, 42, 58, 0.9)), 
+                        url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            transition: opacity 0.5s ease;
+        }
+
+        /* The Agreement Button CSS */
+        .btn-Agreement {
+            background: linear-gradient(135deg, #c5a059, #d4af37);
+            border: 2px solid #c5a059;
+            border-radius: 8px;
+            padding: 20px 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+            outline: none;
+            display: inline-block;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .btn-Agreement h1 {
+            margin: 0;
+            padding: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--dark-blue);
+            text-transform: uppercase;
+            transition: color 0.4s ease;
+        }
+
+        .btn-Agreement:hover {
+            background: var(--dark-blue);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+        }
+
+        .btn-Agreement:hover h1 { color: var(--gold); }
+        .btn-Agreement:active { transform: scale(0.95); }
+
+        /* =========================================
+           3. VIEW 2: THE FULL AGREEMENT DOCUMENT
+           ========================================= */
+        #contract-view {
+            display: none; /* Hidden initially */
+            animation: fadeIn 1s ease forwards;
+            padding-bottom: 50px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Navbar */
+        .navbar {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 42, 58, 0.95);
+            color: white;
+            border-bottom: 1px solid var(--gold);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.5rem; color: var(--gold); font-weight: bold; }
+        .nav-btn { color: white; text-decoration: none; border: 1px solid var(--gold); padding: 5px 15px; border-radius: 20px; transition: 0.3s; }
+        .nav-btn:hover { background: var(--gold); color: var(--dark-blue); }
+
+        /* Contract Paper */
+        .contract-wrapper {
+            max-width: 850px;
+            margin: 40px auto;
+            background: var(--paper-bg);
+            padding: 50px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            border: 1px solid #ddd;
+            position: relative;
+        }
+        .contract-wrapper::before {
+            content: ''; position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px double var(--gold);
+            pointer-events: none;
+        }
+
+        .header-section { text-align: center; margin-bottom: 30px; border-bottom: 2px solid var(--gold); padding-bottom: 20px; }
+        .header-section h1 { font-size: 2.5rem; color: var(--dark-blue); margin-bottom: 5px; }
+
+        /* Form Fields */
+        .two-col { display: flex; justify-content: space-between; gap: 30px; margin-bottom: 20px; }
+        .form-group { flex: 1; }
+        label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 5px; color: var(--dark-blue); }
+        input[type="text"], input[type="date"], input[type="number"] {
+            width: 100%; border: none; border-bottom: 1px dashed #999;
+            background: transparent; font-family: 'Lato', sans-serif; font-size: 1rem;
+            color: #000; padding: 5px 0; outline: none;
+        }
+        input:focus { border-bottom: 1px solid var(--gold); }
+
+        /* Payment Section */
+        .payment-section {
+            background: rgba(197, 160, 89, 0.1); padding: 20px;
+            border-radius: 5px; margin: 30px 0; border: 1px solid var(--gold);
+        }
+        .payment-steps { display: flex; justify-content: space-between; margin-top: 20px; text-align: center; }
+        .step { flex: 1; position: relative; }
+        .step h4 { color: var(--dark-blue); margin-bottom: 5px; font-size: 1.1rem; }
+        .step span { font-weight: bold; color: var(--gold); font-size: 1.2rem; display: block; }
+        .step:not(:last-child)::after { content: '➜'; position: absolute; right: -10px; top: 30%; color: #ccc; font-size: 1.5rem; }
+
+        /* Signature */
+        .signature-section { margin-top: 50px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .sign-box { width: 45%; text-align: center; }
+        .sign-input {
+            width: 100%; border: none; border-bottom: 2px solid #333; background: #eee;
+            padding: 10px; font-family: 'Dancing Script', cursive; font-size: 1.8rem;
+            color: var(--dark-blue); text-align: center;
+        }
+
+        /* Action Buttons */
+        .action-bar { text-align: center; margin-top: 30px; }
+        .btn-print {
+            background: var(--gold); color: white; border: none; padding: 15px 40px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-print:hover { background: white; color: var(--dark-blue); }
+
+        /* Print Query */
+        @media print {
+            body { background-color: white; padding: 0; }
+            .navbar, .action-bar, #landing-view { display: none !important; }
+            #contract-view { display: block !important; }
+            .contract-wrapper { box-shadow: none; margin: 0; width: 100%; border: none; }
+            .contract-wrapper::before { border: 2px double #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         VIEW 1: LANDING PAGE WITH BUTTON
+         ============================================ -->
+    <div id="landing-view">
+        <button type="button" class="btn-Agreement" onclick="revealContract()">
+            <h1>VIEW AGREEMENT</h1>
+        </button>
+    </div>
+
+    <!-- ============================================
+         VIEW 2: FULL CONTRACT (Initially Hidden)
+         ============================================ -->
+    <div id="contract-view">
+        
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">Royal Events</div>
+            <!-- Reload page to go back to button -->
+            <a href="index.html" class="nav-btn">Back Home</a>
+        </nav>
+
+        <!-- Contract Paper -->
+        <div class="contract-wrapper">
+            
+            <div class="header-section">
+                <h1>Event Service Agreement</h1>
+                <p>Between Client & Royal Events Management</p>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Date: <span id="currentDate"></span></p>
+            </div>
+
+            <!-- Client Details -->
+            <h3>1. Client Information</h3>
+            <div class="two-col">
+                <div class="form-group">
+                    <label>Client Name:</label>
+                    <input type="text" placeholder="Enter Full Name" value="Mr. Ali Khan">
+                </div>
+                <div class="form-group">
+                    <label>CNIC / ID:</label>
+                    <input type="text" placeholder="35202-XXXXXXX-X">
+                </div>
+            </div>
+            <div class="two-col">
+                <div class="form-group">
+                    <label>Contact Number:</label>
+                    <input type="text" placeholder="+92 300 XXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="text" placeholder="ali@example.com">
+                </div>
+            </div>
+
+            <!-- Event Details -->
+            <h3 style="margin-top: 20px;">2. Event Details</h3>
+            <div class="two-col">
+                <div class="form-group">
+                    <label>Event Type:</label>
+                    <input type="text" value="Wedding (Barat)">
+                </div>
+                <div class="form-group">
+                    <label>Event Date:</label>
+                    <input type="date">
+                </div>
+            </div>
+            <div class="two-col">
+                <div class="form-group">
+                    <label>Venue Location:</label>
+                    <input type="text" value="Pearl Continental, Hall A">
+                </div>
+                <div class="form-group">
+                    <label>Total Guests (Approx):</label>
+                    <input type="number" value="500">
+                </div>
+            </div>
+
+            <!-- Payment Breakdown -->
+            <h3 style="margin-top: 20px;">3. Payment Distribution</h3>
+            <div class="payment-section">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                    <span>Total Estimated Cost:</span>
+                    <span style="font-weight: bold; color: var(--dark-blue);">Rs. 1,500,000</span>
+                    <a href="E:\payment.html" class="btn-pay">Pay Advance</a>
+
+                </div>
+
+                <div class="payment-steps">
+                    <div class="step">
+                        <h4>1. Booking</h4>
+                        <span>25%</span>
+                        <small>Rs. 375,000</small>
+                    </div>
+                    <div class="step">
+                        <h4>2. Pre-Event</h4>
+                        <span>50%</span>
+                        <small>Rs. 750,000</small>
+                    </div>
+                    <div class="step">
+                        <h4>3. Clearance</h4>
+                        <span>25%</span>
+                        <small>Rs. 375,000</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms -->
+            <h3>4. Terms & Conditions</h3>
+            <ul style="font-size: 0.85rem; margin-left: 20px; line-height: 1.6; color: #444;">
+                <li>Booking amount (25%) is non-refundable.</li>
+                <li>Royal Events is not liable for force majeure events.</li>
+                <li>Final payment must be cleared before food service begins.</li>
+            </ul>
+
+            <!-- Signatures -->
+            <div class="signature-section">
+                <div class="sign-box">
+                    <input type="text" class="sign-input" placeholder="Type to Sign" required>
+                    <span class="sign-label">Signature of Client</span>
+                </div>
+                <div class="sign-box">
+                    <input type="text" class="sign-input" value="Royal Admin" readonly style="color: var(--gold);">
+                    <span class="sign-label">Authorized Signature</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-bar">
+            <button class="btn-print" onclick="printAgreement()">
+                <i class="fas fa-print"></i> Save PDF / Print
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Set Date
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString();
+
+        // 2. Reveal Contract Logic
+        function revealContract() {
+            const landing = document.getElementById('landing-view');
+            const contract = document.getElementById('contract-view');
+            const btnText = document.querySelector('.btn-Agreement h1');
+
+            // Visual feedback on button
+            btnText.innerText = "LOADING DOCUMENT...";
+
+            setTimeout(() => {
+                // Hide Landing
+                landing.style.opacity = '0';
+                setTimeout(() => {
+                    landing.style.display = 'none';
+                    // Show Contract
+                    contract.style.display = 'block';
+                }, 500);
+            }, 800);
+        }
+
+        // 3. Print Logic
+        function printAgreement() {
+            const sign = document.querySelector('.sign-input').value;
+            if(sign === "") {
+                alert("Please type your name to sign the document first.");
+            } else {
+                window.print();
+            }
+        }
+    </script>
+
+</body>
+</html>

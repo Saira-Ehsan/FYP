@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events | Beauty & Grooming</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            --gold: #c5a059;
+            --dark-blue: #1a2a3a;
+            --soft-pink: #fff0f3; /* For Bridal */
+            --soft-grey: #f4f6f8; /* For Groom */
+            --text-dark: #333;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        /* --- 2. NAVBAR --- */
+        .navbar {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-blue);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; color: var(--gold); font-weight: bold; }
+        .nav-link { color: white; text-decoration: none; border-bottom: 1px solid transparent; transition: 0.3s; }
+        .nav-link:hover { color: var(--gold); border-bottom: 1px solid var(--gold); }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('E:\main image  of beauty saloon.jpeg');
+            background-size: flex;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 10px; color: white; }
+        .hero span { color: var(--gold); }
+        .hero p { font-size: 1.2rem; letter-spacing: 1px; }
+
+        /* --- 4. BRIDAL & GROOM SPLIT SECTION --- */
+        .couple-section {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .split-box {
+            flex: 1;
+            min-width: 350px;
+            padding: 5rem 5%;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Bride Side */
+        .bride-box { background-color: var(--soft-pink); }
+        .bride-box h2 { color: #d63384; font-size: 3rem; margin-bottom: 20px; }
+        .bride-box .service-list i { color: #d63384; }
+        
+        /* Groom Side */
+        .groom-box { background-color: var(--soft-grey); }
+        .groom-box h2 { color: var(--dark-blue); font-size: 3rem; margin-bottom: 20px; }
+        .groom-box .service-list i { color: var(--dark-blue); }
+
+        .service-list {
+            list-style: none;
+            text-align: left;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .service-list li {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-list li i { margin-right: 15px; font-size: 1.2rem; }
+
+        .book-btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-bride { background: #d63384; color: white; }
+        .btn-bride:hover { background: #a81d62; }
+        
+        .btn-groom { background: var(--dark-blue); color: white; }
+        .btn-groom:hover { background: #0d161f; }
+
+        /* --- 5. MEHNDI ARTISTS LIST (Filterable) --- */
+        .mehndi-section { padding: 5rem 10%; background: white; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--dark-blue); margin-bottom: 1rem; }
+        
+        /* Filters */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--gold);
+            background: white;
+            color: var(--dark-blue);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        /* Artist Grid */
+        .artist-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .artist-card {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .artist-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+
+        .artist-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            margin-right: 20px;
+        }
+
+        .artist-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .artist-info p { font-size: 0.9rem; color: #666; margin-bottom: 5px; }
+        .artist-price { color: var(--gold); font-weight: bold; font-size: 0.9rem; }
+        
+        .tag {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            color: #555;
+            margin-left: 5px;
+        }
+
+        /* --- 6. GUEST MAKEUP SERVICES --- */
+        .guest-section { padding: 5rem 10%; background: var(--dark-blue); color: white; text-align: center; }
+        .guest-section h2 { color: var(--gold); margin-bottom: 3rem; }
+
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            transition: 0.3s;
+        }
+
+        .price-card:hover { background: white; color: var(--dark-blue); transform: scale(1.05); }
+        
+        .price-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .price { font-size: 2.5rem; font-weight: bold; color: var(--gold); margin-bottom: 20px; }
+        .price-card:hover .price { color: var(--dark-blue); }
+
+        .price-card ul { list-style: none; text-align: left; margin-bottom: 20px; padding-left: 20px; }
+        .price-card li { margin-bottom: 10px; }
+        .price-card li::before { content: "✓"; color: var(--gold); margin-right: 10px; font-weight: bold; }
+
+        /* Footer */
+        footer { background: #111; color: #888; text-align: center; padding: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Royal Beauty</div>
+        <a href="index.html" class="nav-link">Back to Home</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>Radiance for Your <span>Big Day</span></h1>
+        <p>Expert Stylists | Premium Brands | Personalized Looks</p>
+    </header>
+
+    <!-- Bridal & Groom Split -->
+    <section class="couple-section">
+        <!-- Bride -->
+        <div class="split-box bride-box">
+            <h2>The Bride</h2>
+            <ul class="service-list">
+                <li><i class="fas fa-magic"></i> Signature HD Makeup</li>
+                <li><i class="fas fa-wind"></i> Airbrush Techniques</li>
+                <li><i class="fas fa-eye"></i> 3D Mink Lashes</li>
+                <li><i class="fas fa-crown"></i> Royal Hair Styling</li>
+                <li><i class="fas fa-spa"></i> Pre-Bridal Skin Prep</li>
+            </ul>
+            <button class="book-btn btn-bride" onclick="alert('Bridal Consultation Request Sent!')">Book Consultation</button>
+        </div>
+
+        <!-- Groom -->
+        <div class="split-box groom-box">
+            <h2>The Groom</h2>
+            <ul class="service-list">
+                <li><i class="fas fa-cut"></i> Executive Haircut & Style</li>
+                <li><i class="fas fa-user-check"></i> Beard Sculpting & Grooming</li>
+                <li><i class="fas fa-water"></i> Hydrating Facials</li>
+                <li><i class="fas fa-tshirt"></i> Turban / Pagri Tying</li>
+                <li><i class="fas fa-hand-sparkles"></i> Manicure & Pedicure</li>
+            </ul>
+            <button class="book-btn btn-groom" onclick="alert('Groom Appointment Request Sent!')">Book Appointment</button>
+        </div>
+    </section>
+
+    <!-- Mehndi Artists -->
+    <section class="mehndi-section">
+        <h2 class="section-title">Mehndi Artists List</h2>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterArtists('all', this)">All Artists</button>
+            <button class="filter-btn" onclick="filterArtists('bridal', this)">Bridal Heavy</button>
+            <button class="filter-btn" onclick="filterArtists('arabic', this)">Arabic Style</button>
+            <button class="filter-btn" onclick="filterArtists('minimal', this)">Minimal/Modern</button>
+        </div>
+
+        <div class="artist-list" id="artistGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Guest Services -->
+    <section class="guest-section">
+        <h2>Guest Makeup Services</h2>
+        <div class="pricing-container">
+            <!-- Silver -->
+            <div class="price-card">
+                <h3>Soft Glam</h3>
+                <div class="price">Rs. 5,000</div>
+                <ul>
+                    <li>Base Foundation</li>
+                    <li>Light Eye Makeup</li>
+                    <li>Lipstick Application</li>
+                    <li>Basic Hair Straightening</li>
+                </ul>
+            </div>
+            <!-- Gold -->
+            <div class="price-card">
+                <h3>Party Makeup</h3>
+                <div class="price">Rs. 8,000</div>
+                <ul>
+                    <li>High Coverage Base</li>
+                    <li>Smokey / Glitter Eyes</li>
+                    <li>Contouring & Blush</li>
+                    <li>Blow Dry / Curls</li>
+                    <li>Lashes Included</li>
+                </ul>
+            </div>
+            <!-- Platinum -->
+            <div class="price-card">
+                <h3>Signature Guest</h3>
+                <div class="price">Rs. 12,000</div>
+                <ul>
+                    <li>HD Photo-Ready Makeup</li>
+                    <li>Complex Hair Updo</li>
+                    <li>Premium Brands Used</li>
+                    <li>Skin Priming</li>
+                    <li>Dupatta Setting</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Royal Events Management. Beauty Department.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- DATA: Mehndi Artists ---
+        const artists = [
+            { name: "Aleeba Saleem", style: "Bridal Heavy", price: "Rs. 15,000", img: "E:\aleeba saleem.jpeg", type: "bridal" },
+            { name: "Sara Artistry", style: "Arabic Flow", price: "Rs. 3,000", img: "E:\its me no 2.jpeg", type: "arabic" },
+            { name: "Mehndi by Uzma", style: "Portrait/Figures", price: "Rs. 20,000", img: "E:\its me no 3.jpeg", type: "bridal" },
+            { name: "Modern Henna", style: "Minimalist", price: "Rs. 2,000", img: "E:\its me no 4.jpeg", type: "minimal" },
+            { name: "Fatima's Cones", style: "Indian Traditional", price: "Rs. 8,000", img: "E:\its me no 5.jpeg", type: "bridal" },
+            { name: "Gulf Henna", style: "Arabic / Gulf", price: "Rs. 4,000", img: "E:\its me no 6.jpeg", type: "arabic" }
+        ];
+
+        const grid = document.getElementById('artistGrid');
+
+        // Function to render artists
+        function renderArtists(filterType) {
+            grid.innerHTML = ""; // Clear current
+
+            artists.forEach(artist => {
+                if(filterType === 'all' || artist.type === filterType) {
+                    const card = `
+                        <div class="artist-card">
+                            <img src="${artist.img}" alt="${artist.name}" class="artist-img">
+                            <div class="artist-info">
+                                <h3>${artist.name} <span class="tag">${artist.style}</span></h3>
+                                <p>Starts from:</p>
+                                <div class="artist-price">${artist.price}</div>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += card;
+                }
+            });
+        }
+
+        // Filter Button Logic
+        function filterArtists(type, btn) {
+            // Remove active class
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            // Add active
+            btn.classList.add('active');
+            // Render
+            renderArtists(type);
+        }
+
+        // Initialize
+        renderArtists('all');
+
+    </script>
+</body>
+</html>

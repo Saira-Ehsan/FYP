@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events | Access</title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- AESTHETIC STYLING --- */
+        :root {
+            --gold: #c5a059;
+            --dark-blue: #1a2a3a;
+            --glass: rgba(26, 42, 58, 0.85);
+            --white-alpha: rgba(255, 255, 255, 0.7);
+            --error: #ff6b6b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body.auth-body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0202128?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Card */
+        .auth-container {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: white;
+            position: relative;
+            
+            /* Entrance Animation */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes floatUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            font-size: 0.9rem;
+            color: var(--white-alpha);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Floating Label Inputs */
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 0;
+            font-size: 1rem;
+            color: white;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            outline: none;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            color: rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+            transition: 0.3s ease all;
+            font-size: 1rem;
+        }
+
+        /* Animation: Label moves up when input is focused or has text */
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label {
+            top: -10px;
+            font-size: 0.8rem;
+            color: var(--gold);
+        }
+
+        .input-group input:focus {
+            border-bottom: 2px solid var(--gold);
+        }
+
+        /* Eye Icon */
+        .password-wrapper {
+            position: relative;
+        }
+        
+        .eye-icon {
+            position: absolute;
+            right: 0;
+            top: 15px;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .eye-icon:hover { color: var(--gold); }
+
+        /* Button Styling */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold);
+            color: var(--dark-blue);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: white;
+            color: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.4);
+        }
+
+        .auth-footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .auth-footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .auth-footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Toggle Logic Styles */
+        .form-box {
+            display: none; /* Hidden by default */
+            animation: fadeEffect 0.5s;
+        }
+        
+        .form-box.active {
+            display: block; /* Show if active */
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Message Box Style */
+        .alert-msg {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #fff;
+            text-align: left;
+        }
+
+        /* Responsive */
+        @media(max-width: 480px) {
+            .auth-container { margin: 20px; padding: 2rem; }
+            .auth-header h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        
+        <!-- Header Section -->
+        <div class="auth-header">
+            <h2 id="formTitle">Create Account</h2>
+            <p id="formSubtitle">Begin your Royal Journey</p>
+        </div>
+
+        <!-- Alert Message Area -->
+        <div id="alertBox" class="alert-msg"></div>
+        
+        <!-- ================= SIGN UP FORM (DEFAULT) ================= -->
+        <div id="signupBox" class="form-box active">
+            <form id="signupForm" autocomplete="off">
+                <div class="input-group">
+                    <input type="text" id="signupName" required autocomplete="off">
+                    <label>Full Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="signupEmail" required autocomplete="off">
+                    <label>Email Address</label>
+                </div>
+
+                <div class="input-group password-wrapper">
+                    <input type="password" id="signupPassword" required>
+                    <label>Create Password</label>
+                    <i class="fas fa-eye eye-icon" onclick="togglePass('signupPassword', this)"></i>
+                </div>
+
+                <div class="input-group password-wrapper">
+                    <input type="password" id="signupConfirmPassword" required>
+                    <label>Confirm Password</label>
+                    <i class="fas fa-eye eye-icon" onclick="togglePass('signupConfirmPassword', this)"></i>
+                </div>
+
+                <button type="submit" class="btn-submit">Sign Up</button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account? <a onclick="switchForm('login')">Login here</a>
+            </p>
+        </div>
+
+        <!-- ================= LOGIN FORM ================= -->
+        <div id="loginBox" class="form-box">
+            <form id="loginForm" autocomplete="off">
+                <div class="input-group">
+                    <input type="email" id="loginEmail" required autocomplete="off">
+                    <label>Email Address</label>
+                </div>
+                
+                <div class="input-group password-wrapper">
+                    <input type="password" id="loginPassword" required>
+                    <label>Password</label>
+                    <i class="fas fa-eye eye-icon" onclick="togglePass('loginPassword', this)"></i>
+                </div>
+
+                <div style="text-align: right; margin-bottom: 15px;">
+                    <a href="#" style="color: #ccc; font-size: 0.8rem; text-decoration: none;">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+
+            <p class="auth-footer">
+                New to Royal Events? <a onclick="switchForm('signup')">Create Account</a>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Script -->
+    <script>
+        // 1. Password Visibility Toggle
+        function togglePass(id, icon) {
+            let input = document.getElementById(id);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = "password";
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // 2. Switch Between Login and Signup
+        function switchForm(type, msg = "") {
+            const loginBox = document.getElementById('loginBox');
+            const signupBox = document.getElementById('signupBox');
+            const title = document.getElementById('formTitle');
+            const sub = document.getElementById('formSubtitle');
+            const alertBox = document.getElementById('alertBox');
+
+            // Reset Alert Box
+            if(msg) {
+                alertBox.style.display = "block";
+                alertBox.innerText = msg;
+                alertBox.style.borderColor = "#ff6b6b"; // Red for warning
+            } else {
+                alertBox.style.display = "none";
+            }
+
+            if (type === 'signup') {
+                loginBox.classList.remove('active');
+                signupBox.classList.add('active');
+                title.innerText = "Create Account";
+                sub.innerText = "Begin your Royal Journey";
+            } else {
+                signupBox.classList.remove('active');
+                loginBox.classList.add('active');
+                title.innerText = "Welcome Back";
+                sub.innerText = "Login to continue planning";
+            }
+        }
+
+        // 3. Signup Form Logic (Detect Existing Account)
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const pass = document.getElementById('signupPassword').value;
+            const confirmPass = document.getElementById('signupConfirmPassword').value;
+            const btn = this.querySelector('.btn-submit');
+
+            // Password Check
+            if(pass !== confirmPass) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            // SIMULATE DATABASE CHECK (using LocalStorage)
+            // Check if this email already exists in browser memory
+            const existingUser = localStorage.getItem('user_' + email);
+
+            if (existingUser) {
+                // ACCOUNT ALREADY EXISTS
+                btn.innerHTML = '<i class="fas fa-exclamation-circle"></i> Account Exists!';
+                
+                setTimeout(() => {
+                    // Switch to Login Page with Message
+                    switchForm('login', `Notice: An account with ${email} already exists. Please login.`);
+                    
+                    // Auto-fill the login email for convenience
+                    document.getElementById('loginEmail').value = email;
+                    document.getElementById('loginPassword').focus();
+
+                    // Reset Button
+                    btn.innerText = "Sign Up";
+                }, 1000);
+            } else {
+                // NEW USER - CREATE ACCOUNT
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+                
+                setTimeout(() => {
+                    // Save user to simulated database
+                    const userObj = { name: name, email: email, pass: pass };
+                    localStorage.setItem('user_' + email, JSON.stringify(userObj));
+
+                    alert("Account Created Successfully! Redirecting to Dashboard...");
+                    window.location.href = 'index.html'; // Go to Home
+                }, 1500);
+            }
+        });
+
+        // 4. Login Form Logic
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPassword').value;
+            const btn = this.querySelector('.btn-submit');
+            const alertBox = document.getElementById('alertBox');
+
+            // SIMULATE LOGIN CHECK
+            const userRecord = localStorage.getItem('user_' + email);
+
+            if (userRecord) {
+                const user = JSON.parse(userRecord);
+                if (user.pass === pass) {
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Success!';
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                } else {
+                    alertBox.style.display = "block";
+                    alertBox.innerText = "Incorrect Password. Please try again.";
+                    alertBox.style.borderColor = "#ff6b6b";
+                }
+            } else {
+                alertBox.style.display = "block";
+                alertBox.innerText = "No account found with this email. Please Sign Up.";
+                alertBox.style.borderColor = "#ff6b6b";
+            }
+        });
+    </script>
+</body>
+</html>

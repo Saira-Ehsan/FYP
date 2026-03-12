@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events | Photography & Media</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. THEME VARIABLES (Dark Mode Theme) --- */
+        :root {
+            --gold: #c5a059;
+            --dark-bg: #0f171e; /* Almost black */
+            --card-bg: #1a2a3a;
+            --text-light: #f4f4f4;
+            --text-gray: #a8a8a8;
+            --transition: all 0.4s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- 2. NAVBAR --- */
+        .navbar {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 30, 0.95);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; color: var(--gold); font-weight: bold; }
+        .nav-link { color: white; text-decoration: none; transition: 0.3s; }
+        .nav-link:hover { color: var(--gold); }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('E:\photographer capturing the wedding moments.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 { font-size: 4.5rem; animation: textFadeIn 1s ease; }
+        .hero p { font-size: 1.2rem; color: var(--gold); letter-spacing: 3px; animation: textFadeIn 1.5s ease; }
+        
+        .scroll-down {
+            position: absolute; bottom: 30px; 
+            animation: bounce 2s infinite; color: var(--gold);
+        }
+
+        @keyframes textFadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+
+        /* --- 4. CINEMATIC VIDEOGRAPHY --- */
+        .video-section {
+            padding: 5rem 10%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .video-text { flex: 1; min-width: 300px; }
+        .video-text h2 { font-size: 3rem; margin-bottom: 20px; color: var(--gold); }
+        .video-text p { color: var(--text-gray); line-height: 1.8; margin-bottom: 20px; }
+        .video-features li { list-style: none; margin-bottom: 10px; display: flex; align-items: center; }
+        .video-features i { color: var(--gold); margin-right: 15px; }
+
+        .video-preview {
+            flex: 1;
+            min-width: 300px;
+            height: 350px;
+            /* Update styling for Video Tag */
+            background-color: black;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 20px 20px 0 rgba(197, 160, 89, 0.1);
+            object-fit: cover; /* This makes the video fill the box perfectly */
+            outline: none;
+        }
+
+        .video-preview:hover { transform: scale(1.02); }
+
+        .play-btn {
+            width: 70px; height: 70px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--dark-bg);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0% {box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7);} 70% {box-shadow: 0 0 0 20px rgba(197, 160, 89, 0);} 100% {box-shadow: 0 0 0 0 rgba(197, 160, 89, 0);} }
+
+        /* --- 5. DRONE COVERAGE (Floating Effect) --- */
+        .drone-section {
+            background: #151f28;
+            padding: 5rem 10%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drone-container {
+            position: relative;
+            z-index: 2;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float { 0% {transform: translateY(0px);} 50% {transform: translateY(-20px);} 100% {transform: translateY(0px);} }
+
+        .drone-icon { font-size: 4rem; color: var(--gold); margin-bottom: 20px; }
+        .drone-section h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .drone-section p { max-width: 600px; margin: 0 auto; color: var(--text-gray); }
+
+        /* --- 6. ALBUM DESIGN (3D Flip Card) --- */
+        .album-section { padding: 5rem 10%; }
+        .album-title { text-align: center; margin-bottom: 4rem; color: var(--gold); font-size: 2.5rem; }
+
+        .album-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 300px;
+            height: 400px;
+            perspective: 1000px; /* Enable 3D space */
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 10px;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Front: Album Cover */
+        .flip-front {
+            background-color: #bbb;
+            color: black;
+        }
+        .flip-front img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .front-caption {
+            position: absolute; bottom: 20px; left: 0; width: 100%;
+            text-align: center; color: white;
+            background: rgba(0,0,0,0.6); padding: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Back: Inside Layout / Details */
+        .flip-back {
+            background-color: var(--card-bg);
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid var(--gold);
+        }
+
+        .flip-back h3 { color: var(--gold); margin-bottom: 10px; }
+        .flip-back p { font-size: 0.9rem; color: var(--text-gray); }
+        .flip-back ul { text-align: left; margin-top: 20px; list-style: none; }
+        .flip-back li { margin-bottom: 5px; font-size: 0.85rem; }
+        .flip-back li i { color: var(--gold); margin-right: 8px; }
+
+        /* --- 7. VIDEO MODAL --- */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0; top: 0; 
+            width: 100%; height: 100%; 
+            background-color: rgba(0,0,0,0.9); 
+            justify-content: center; 
+            align-items: center;
+        }
+        .modal-content {
+            background: #000;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            border: 1px solid var(--gold);
+        }
+        .close-btn {
+            position: absolute; top: 20px; right: 30px;
+            color: white; font-size: 40px; cursor: pointer;
+        }
+
+        /* Footer */
+        footer { background: black; color: #555; text-align: center; padding: 20px; margin-top: 50px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Royal Media</div>
+        <a href="index.html" class="nav-link">Back Home</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>Capturing <span>Eternity</span></h1>
+        <p>Cinema . Drone . Print</p>
+        <div class="scroll-down"><i class="fas fa-chevron-down"></i></div>
+    </header>
+
+    <!-- Cinematic Videography -->
+    <section class="video-section">
+        <div class="video-text">
+            <h2>Cinematic Videography</h2>
+            <p>We don't just record events; we tell stories. Using 4K cinema cameras and professional color grading, we turn your wedding highlights into a movie.</p>
+            
+            <!-- (I removed the small video from here) -->
+
+            <ul class="video-features">
+                <li><i class="fas fa-film"></i> 4K Ultra HD Resolution</li>
+                <li><i class="fas fa-magic"></i> Slow Motion Highlights</li>
+                <li><i class="fas fa-microphone-alt"></i> Crisp Audio & Voiceovers</li>
+                <li><i class="fas fa-music"></i> Copyright Licensed Music</li>
+            </ul>
+        </div>
+
+        <!-- THIS IS THE BLUE BOX NOW CONVERTED TO A VIDEO PLAYER -->
+        <!-- 'poster' is the image shown before play is clicked -->
+        <video class="video-preview" controls poster="E:\video-preview.mp4">
+            <source src="E:\video-preview.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <!-- Drone Coverage -->
+    <section class="drone-section">
+        <div class="drone-container">
+            <i class="fas fa-paper-plane drone-icon"></i>
+            <h2>4K Aerial Drone Coverage</h2>
+            <p>See your event from a new perspective. Our licensed drone operators capture breathtaking aerial shots of your venue, the barat entry, and outdoor photoshoots.</p>
+            <br>
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                <span><i class="fas fa-check" style="color:var(--gold)"></i> 4K Aerials</span>
+                <span><i class="fas fa-check" style="color:var(--gold)"></i> Steady Flight</span>
+                <span><i class="fas fa-check" style="color:var(--gold)"></i> Birds-eye View</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Album Design (3D Flip) -->
+    <section class="album-section">
+        <h2 class="album-title">Signature Album Design</h2>
+        
+        <div class="album-showcase">
+            <!-- Album 1 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">
+                        <img src="E:\leatheralbum.jpeg" alt="Leather Album">
+                        <div class="front-caption">The Royal Leather</div>
+                    </div>
+                    <div class="flip-back">
+                        <h3>Premium Leather</h3>
+                        <p>A timeless classic with embossed names.</p>
+                        <ul>
+                            <li><i class="fas fa-gem"></i> Imported Italian Leather</li>
+                            <li><i class="fas fa-gem"></i> Gold Foil Embossing</li>
+                            <li><i class="fas fa-gem"></i> Matte Paper Finish</li>
+                            <li><i class="fas fa-gem"></i> 50 Pages / 100 Photos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Album 2 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">
+                        <img src="E:\glass album.jpeg" alt="Crystal Album">
+                        <div class="front-caption">The Crystal Glass</div>
+                    </div>
+                    <div class="flip-back">
+                        <h3>Acrylic Glass Cover</h3>
+                        <p>Modern, glossy, and vibrant.</p>
+                        <ul>
+                            <li><i class="fas fa-gem"></i> Full Front Glass Photo</li>
+                            <li><i class="fas fa-gem"></i> Metallic Paper Finish</li>
+                            <li><i class="fas fa-gem"></i> Lay-flat Binding</li>
+                            <li><i class="fas fa-gem"></i> Matching Mini Albums</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Album 3 -->
+             <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">
+                        <img src="E:\velvetalbum.jpeg" alt="Velvet Album">
+                        <div class="front-caption">The Velvet Touch</div>
+                    </div>
+                    <div class="flip-back">
+                        <h3>Luxury Velvet</h3>
+                        <p>Soft texture for a romantic feel.</p>
+                        <ul>
+                            <li><i class="fas fa-gem"></i> Deep Red / Navy Blue</li>
+                            <li><i class="fas fa-gem"></i> Laser Engraving</li>
+                            <li><i class="fas fa-gem"></i> Silk Paper Finish</li>
+                            <li><i class="fas fa-gem"></i> Custom Box Included</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <h2 style="color:var(--gold)">Cinematic Trailer</h2>
+            <p>Imagine your video playing here...</p>
+            <div style="margin: 20px 0; width: 300px; height: 150px; background: #333; display: inline-flex; align-items: center; justify-content: center;">
+                [ Video Player Placeholder ]
+            </div>
+            <br>
+            <button onclick="closeModal()" style="padding: 10px 20px; background: var(--gold); border: none; cursor: pointer;">Close Preview</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Royal Events Management. Media Division.</p>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('videoModal');
+
+        function openModal() {
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Close modal if clicked outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

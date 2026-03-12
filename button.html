@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agreement Button</title>
+    
+    <!-- Import Google Font for the Royal Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Basic Page Layout (Just to center the button) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f4; /* Light gray background */
+        }
+
+        /* --- AGREEMENT BUTTON CSS --- */
+        .btn-Agreement {
+            background: linear-gradient(135deg, #c5a059, #d4af37); /* Gold Gradient */
+            border: 2px solid #c5a059;
+            border-radius: 8px; /* Slightly rounded corners */
+            padding: 15px 40px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); /* Soft Gold Shadow */
+            transition: all 0.4s ease;
+            outline: none;
+            display: inline-block;
+            text-align: center;
+            min-width: 220px;
+            text-decoration: none; /* In case you use <a> tag later */
+        }
+
+        /* Resetting the H1 inside the button */
+        .btn-Agreement h1 {
+            margin: 0; 
+            padding: 0;
+            font-family: 'Playfair Display', serif; /* Matching theme font */
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1a2a3a; /* Dark Blue Text */
+            text-transform: uppercase;
+            transition: color 0.4s ease;
+        }
+
+        /* --- Hover Effect --- */
+        .btn-Agreement:hover {
+            background: #1a2a3a; /* Turns Dark Blue */
+            border-color: #c5a059;
+            transform: translateY(-5px); /* Floats up */
+            box-shadow: 0 15px 30px rgba(26, 42, 58, 0.5); /* Dark Shadow */
+        }
+
+        .btn-Agreement:hover h1 {
+            color: #c5a059; /* Text turns Gold */
+        }
+
+        /* --- Click/Active Effect --- */
+        .btn-Agreement:active {
+            transform: scale(0.95); /* Shrinks slightly when clicked */
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THE BUTTON HTML -->
+    <!-- I changed type="Agreement" to type="button" for valid HTML, but the class handles the look -->
+    <button type="button" class="btn-Agreement">
+        <h1>AGREEMENT</h1>
+    </button>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Select the button
+            const agreeBtn = document.querySelector('.btn-Agreement');
+
+            if(agreeBtn) {
+                agreeBtn.addEventListener('click', function(e) {
+                    e.preventDefault(); 
+
+                    // 1. Select the text inside
+                    const textElement = this.querySelector('h1');
+                    
+                    // 2. Change text to indicate loading
+                    if(textElement) {
+                        textElement.innerText = "LOADING...";
+                    }
+                    
+                    // 3. Redirect after a short delay (for visual effect)
+                    setTimeout(() => {
+                        // Redirect to the agreement page
+                        // Make sure you have created 'agreement.html'
+                        window.location.href = 'agreement.html'; 
+                    }, 600); // 0.6 second delay
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
